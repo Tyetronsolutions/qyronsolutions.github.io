@@ -166,7 +166,7 @@ function send(t) {
 }
 
 function renderPackages() {
-  $("#pk").innerHTML = PACKAGES.map((p) => `<div class="q-panel card ${p.id === "business" ? "pop" : ""}"><h4>${esc(p.name)}</h4>${p.id === "business" ? '<span class="q-chip">Most popular</span>' : ""}
+  $("#pk").innerHTML = PACKAGES.map((p) => `<div class="q-panel card ${p.id === "business" ? "pop" : ""}"><h3>${esc(p.name)}</h3>${p.id === "business" ? '<span class="q-chip">Most popular</span>' : ""}
     <div class="price">${gbp(p.monthly_p)}/mo<small>${gbp(p.setup_p)} setup</small></div><div>${esc(p.summary)}</div>
     <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
     <div class="lim">Includes ${p.limits.chats_per_month.toLocaleString("en-GB")} chats and ${p.limits.ai_answers_per_month.toLocaleString("en-GB")} AI-written answers a month, ${p.limits.support_hours_per_month}h support (reply within ${esc(p.limits.support_response)}).</div>
@@ -404,3 +404,39 @@ function init() {
 }
 init();
 const piReady = detectPi().catch(() => {});
+
+/* Visual only: menu and scroll reveal. Does not touch the enquiry form. */
+(function () {
+  const btn = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("nav");
+  if (btn && nav) {
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      const label = btn.querySelector(".nav-toggle-label");
+      if (label) label.textContent = open ? "Close" : "Menu";
+    });
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+        const label = btn.querySelector(".nav-toggle-label");
+        if (label) label.textContent = "Menu";
+      });
+    });
+  }
+  const nodes = document.querySelectorAll(".reveal");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!nodes.length || reduce || !("IntersectionObserver" in window)) {
+    nodes.forEach((n) => n.classList.add("is-in"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px 120px 0px", threshold: 0.01 });
+  nodes.forEach((n) => io.observe(n));
+})();

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="QYRON. Never miss another enquiry.">
+  <title>QYRON. Never miss another enquiry.</title>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#F4F1EA" stroke-opacity="0.08"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.86" cy="0.08" r="0.7">
+      <stop offset="0" stop-color="#00B37E" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#00B37E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lime" cx="0.1" cy="0.9" r="0.55">
+      <stop offset="0" stop-color="#B6F35C" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#B6F35C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#111315"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#lime)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <image href="qyron-mark.svg" x="88" y="72" width="72" height="54"/>
+  <text x="176" y="110" fill="#F4F1EA" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="4">QYRON</text>
+  <text x="88" y="280" fill="#F4F1EA" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700">Never miss another</text>
+  <text x="88" y="368" fill="#00B37E" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700">enquiry.</text>
+  <text x="88" y="470" fill="#D0CCC3" font-family="Inter, Arial, sans-serif" font-size="28">Private AI receptionists for UK local businesses.</text>
+  <rect x="88" y="520" width="280" height="48" rx="8" fill="#00B37E"/>
+  <text x="228" y="551" text-anchor="middle" fill="#0D1F18" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">14-day free pilot</text>
+</svg>
