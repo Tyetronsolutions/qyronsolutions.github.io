@@ -367,7 +367,7 @@ async function submitEnquiry() {
   let ok = false;
   let handled = false;
   try {
-    if (PI && (await submitToPi(payload))) { handled = true; return; }
+    if (PI && (await submitToPi(payload))) { handled = true; if (window.qyronLead) window.qyronLead("form"); return; }
     if (!FORM_ENDPOINT) {
       openMailDraft(fields);
       setEnquiryStatus("Your email app should open with a pre-filled message to " + ENQUIRY_EMAIL + ". If it does not, write to that address and include the same details.", "ok");
@@ -385,6 +385,7 @@ async function submitEnquiry() {
   if (ok) {
     setEnquiryStatus("Thanks! We will get back to you as soon as we can.", "ok");
     $("#contact").reset();
+    if (window.qyronLead) window.qyronLead("form");
     return;
   }
   openMailDraft(fields);
