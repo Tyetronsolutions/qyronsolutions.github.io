@@ -8,9 +8,9 @@
                     A failed or timed-out request opens the pre-filled email instead.
    PRIVACY_EMAIL  — shown in the UK GDPR notice (can be the same as ENQUIRY_EMAIL)
 */
-const ENQUIRY_EMAIL = "qyron.solutionsai@gmail.com";
+const ENQUIRY_EMAIL = "hello@tyetron.co.uk";
 const FORM_ENDPOINT = "https://app.tyetron.co.uk/api/enquiries";
-const PRIVACY_EMAIL = "qyron.solutionsai@gmail.com";
+const PRIVACY_EMAIL = "hello@tyetron.co.uk";
 /* Free Render services can take about 30 seconds to wake. Wait past that, then use email. */
 const FORM_TIMEOUT_MS = 60000;
 /* Business phone number, the same one the QYRON Pi business profile publishes. Used for the text and WhatsApp buttons. */
