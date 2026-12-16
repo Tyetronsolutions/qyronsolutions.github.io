@@ -93,6 +93,22 @@ header.top nav a.q-btn-primary{color:var(--q-green-ink);font-weight:600;padding:
 .bud-dl a{text-decoration:none;display:inline-flex;align-items:center;max-width:100%}
 .bud .cta a{max-width:100%;white-space:normal;text-align:center}
 .bud-note{margin:var(--q-space-3) 0 0}
+
+/* Landing page workflow preview */
+main .landing-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,4vw,54px) 0}
+.landing-hero .hero-copy{min-width:0}
+.landing-hero h2{letter-spacing:-.045em;max-width:13ch}
+.workflow-preview{border:1px solid var(--q-line);border-radius:20px;padding:clamp(18px,2.5vw,30px);background:linear-gradient(150deg,#20374e,#142033);color:#f3f7fc;box-shadow:0 12px 32px #050b1640}
+.preview-eyebrow{display:flex;align-items:center;gap:8px;color:#71c7ff;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700}
+.preview-dot{width:9px;height:9px;border-radius:50%;background:#12ddc2;box-shadow:0 0 12px #12ddc280}
+.workflow-preview h3{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em;margin:12px 0 2px}
+.workflow-preview p{color:#a6b8cc;font-size:13px;margin:0 0 18px}
+.workflow-preview ol{padding:0;margin:0;list-style:none}
+.workflow-preview li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #30445d}
+.preview-number{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:#12453f;color:#12ddc2;font-size:12px;font-weight:700}
+.workflow-preview strong,.workflow-preview small{display:block}
+.workflow-preview small{color:#a6b8cc;font-size:12px}
+@media(max-width:760px){main .landing-hero{grid-template-columns:1fr;gap:20px}.landing-hero h2{max-width:none}}
 </style>
 <link rel="canonical" href="https://tyetron.co.uk/">
 </head>
@@ -116,11 +132,24 @@ header.top nav a.q-btn-primary{color:var(--q-green-ink);font-weight:600;padding:
   <p class="q-hero-tag">Smarter systems. <span>Real results.</span></p>
 </section>
 <main id="main" class="wrap">
-  <section class="hero">
+  <section class="hero landing-hero">
+    <div class="hero-copy">
     <h2>Never miss another <span>enquiry</span>.</h2>
     <p>Tyetron Solutions sets up a private AI receptionist for your business. It answers prices, opening times and common questions 24/7, takes booking requests and passes every lead to you, while you get on with the work. We also set up Raspberry Pi and network systems and Tyetron Terra monitoring units for businesses and farms.</p>
     <div class="cta"><a class="q-btn q-btn-primary" href="#demo">Try the demo</a><a class="q-btn" href="#contact">Book a free consultation</a><a class="q-btn" href="https://app.tyetron.co.uk/signup">Build your own agent</a></div>
     <div class="chips"><span class="q-chip">Fewer missed enquiries</span><span class="q-chip">Faster replies</span><span class="q-chip">Booking requests</span><span class="q-chip">Runs on UK hardware</span><span class="q-chip">14-day free pilot</span></div>
+  
+    </div>
+    <aside class="workflow-preview" aria-label="Example Tyetron workflow">
+      <div class="preview-eyebrow"><span class="preview-dot"></span> Tyetron workspace</div>
+      <h3>From enquiry to action</h3>
+      <p>Example receptionist workflow</p>
+      <ol>
+        <li><span class="preview-number">01</span><div><strong>Answer questions</strong><small>Use your business information</small></div></li>
+        <li><span class="preview-number">02</span><div><strong>Capture enquiries</strong><small>Collect details with consent</small></div></li>
+        <li><span class="preview-number">03</span><div><strong>Review in your dashboard</strong><small>Keep the owner in control</small></div></li>
+      </ol>
+    </aside>
   </section>
   <h3 class="sec" id="packages">Packages</h3>
   <div class="cards" id="pk"></div>
