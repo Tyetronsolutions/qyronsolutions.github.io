@@ -22,22 +22,22 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const gbp = (p) => "£" + (p / 100).toLocaleString("en-GB", { maximumFractionDigits: 0 });
 
 const PACKAGES = [
-  { id: "starter", name: "QYRON Starter", monthly_p: 4900, setup_p: 19900,
+  { id: "starter", name: "Tyetron Starter", monthly_p: 4900, setup_p: 19900,
     summary: "Website AI receptionist, FAQs and lead capture",
     features: ["1 AI receptionist on your website", "Up to 30 FAQs answered instantly", "Lead capture with consent", "Monthly enquiry summary"],
     limits: { chats_per_month: 1500, ai_answers_per_month: 300, support_hours_per_month: 1, support_response: "2 working days" } },
-  { id: "business", name: "QYRON Business", monthly_p: 9900, setup_p: 39900,
+  { id: "business", name: "Tyetron Business", monthly_p: 9900, setup_p: 39900,
     summary: "Receptionist, booking integration and reporting",
     features: ["Everything in Starter", "Booking requests or calendar link", "Weekly report: enquiries, missed calls, top questions", "2 agents (e.g. website + WhatsApp)"],
     limits: { chats_per_month: 4000, ai_answers_per_month: 1000, support_hours_per_month: 2, support_response: "1 working day" } },
-  { id: "pro", name: "QYRON Pro", monthly_p: 19900, setup_p: 79900,
+  { id: "pro", name: "Tyetron Pro", monthly_p: 19900, setup_p: 79900,
     summary: "Multiple workflows, integrations and priority support",
     features: ["Everything in Business", "Up to 5 agents and workflows", "Integrations (calendar, CRM, sheets)", "Priority support, same working day"],
     limits: { chats_per_month: 10000, ai_answers_per_month: 3000, support_hours_per_month: 4, support_response: "same working day" } },
 ];
 const OVERAGE = { per_1000_chats_p: 1000, support_hour_p: 4000 };
 const PILOT = "14-day free pilot, no card needed, cancel any time. Monthly plans, 30 days' notice.";
-const VAT_NOTE = "No VAT charged: QYRON Solutions is not VAT-registered.";
+const VAT_NOTE = "No VAT charged: Tyetron Solutions is not VAT-registered.";
 
 const SEGMENTS = [
   { id: "beauty", name: "Barbershops and beauty salons" },
@@ -179,7 +179,7 @@ function enquiryBody(f) {
   const fields = f || readEnquiry();
   const seg = SEGMENTS.find((s) => s.id === fields.segment);
   return [
-    "QYRON Solutions enquiry",
+    "Tyetron Solutions enquiry",
     "",
     "Name: " + fields.name,
     "Business: " + (fields.business || "(not given)"),
@@ -205,7 +205,7 @@ async function piGet(path) {
 async function detectPi() {
   if (ON_STATIC_HOST) return; /* GitHub Pages and file: never probe, so there is no failed request in the console */
   const prof = await piGet("/profile");
-  if (!prof || prof.name !== "QYRON Solutions" || !prof.privacy_notice) return; /* not the QYRON business API */
+  if (!prof || !["QYRON Solutions", "Awover Systems", "Tyetron Solutions"].includes(prof.name) || !prof.privacy_notice) return; /* not the QYRON business API */
   const seg = await piGet("/segments");
   const ids = new Set(((seg && seg.segments) || []).map((x) => x.id));
   if (!ids.size) return;
@@ -223,7 +223,7 @@ function setupMessageButtons(phoneRaw) {
   const phone = String(phoneRaw || "").replace(/[^\d+]/g, "");
   const box = $("#msgus"), sms = $("#smsBtn"), wa = $("#waBtn"), note = $("#msgNote");
   if (!phone || !box) return;
-  const ready = "Hi QYRON Solutions, I would like to ask about ";
+  const ready = "Hi Tyetron Solutions, I would like to ask about ";
   sms.href = "sms:" + phone + "?&body=" + encodeURIComponent(ready);
   wa.href = "https://wa.me/" + phone.replace(/\D/g, "") + "?text=" + encodeURIComponent(ready);
   sms.hidden = false; wa.hidden = false; box.hidden = false; note.hidden = false;
@@ -316,7 +316,7 @@ function setSending(on) {
 }
 function openMailDraft(fields) {
   const href = "mailto:" + encodeURIComponent(ENQUIRY_EMAIL)
-    + "?subject=" + encodeURIComponent("QYRON enquiry from " + fields.name)
+    + "?subject=" + encodeURIComponent("Tyetron enquiry from " + fields.name)
     + "&body=" + encodeURIComponent(enquiryBody(fields));
   const a = document.createElement("a");
   a.href = href;
