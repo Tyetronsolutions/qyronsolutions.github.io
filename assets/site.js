@@ -22,9 +22,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const gbp = (p) => "£" + (p / 100).toLocaleString("en-GB", { maximumFractionDigits: 0 });
 
 const PACKAGES = [
-  { id: "starter", name: "Tyetron Starter", monthly_p: 4900, setup_p: 19900,
+  { id: "starter", name: "Tyetron Starter", monthly_p: 4900, setup_p: 9900,
     summary: "Website AI receptionist, FAQs and lead capture",
-    features: ["1 AI receptionist on your website", "Up to 30 FAQs answered instantly", "Lead capture with consent", "Monthly enquiry summary"],
+    features: ["1 AI receptionist on your website", "Up to 30 FAQs answered instantly", "Lead capture with consent", "Monthly enquiry summary", "Developer widget helper included"],
     limits: { chats_per_month: 1500, ai_answers_per_month: 300, support_hours_per_month: 1, support_response: "2 working days" } },
   { id: "business", name: "Tyetron Business", monthly_p: 9900, setup_p: 39900,
     summary: "Receptionist, booking integration and reporting",
