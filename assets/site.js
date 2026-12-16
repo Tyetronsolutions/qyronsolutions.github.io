@@ -9,7 +9,7 @@
    PRIVACY_EMAIL  — shown in the UK GDPR notice (can be the same as ENQUIRY_EMAIL)
 */
 const ENQUIRY_EMAIL = "qyron.solutionsai@gmail.com";
-const FORM_ENDPOINT = "https://qyron-platform.onrender.com/api/enquiries";
+const FORM_ENDPOINT = "https://app.tyetron.co.uk/api/enquiries";
 const PRIVACY_EMAIL = "qyron.solutionsai@gmail.com";
 /* Free Render services can take about 30 seconds to wake. Wait past that, then use email. */
 const FORM_TIMEOUT_MS = 60000;
@@ -192,7 +192,7 @@ function enquiryBody(f) {
 
 /* ---- Pi mode: only when this page is served by the QYRON Pi (same-origin business API) ---- */
 let PI = null;
-const ON_STATIC_HOST = /\.github\.io$/i.test(location.hostname) || !/^https?:$/.test(location.protocol);
+const ON_STATIC_HOST = ["tyetron.co.uk", "www.tyetron.co.uk"].includes(location.hostname) || /\.github\.io$/i.test(location.hostname) || !/^https?:$/.test(location.protocol);
 async function piGet(path) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 4000);
