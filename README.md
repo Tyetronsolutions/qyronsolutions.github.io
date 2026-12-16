@@ -8,7 +8,7 @@ Self-contained static copy of the public business site from QYRON Autonomous 1.0
 - Three packages, prices unchanged. No VAT charged until Tyetron Solutions is VAT-registered: Starter £49/mo and £199 setup; Business £99/mo and £399 setup; Pro £199/mo and £799 setup. Note: “No VAT charged: Tyetron Solutions is not VAT-registered.” (If VAT-registered later: restore “+ VAT” on prices and “All prices exclude VAT at 20%.” in assets/site.js.)
 - A "Pilot" section: a barber-shop demonstration (our own demo shop, not a paying customer)
 - How it works, a browser-side demo of the four sample receptionists, and a consultation form
-- Contact: [hello@tyetron.co.uk](mailto:hello@tyetron.co.uk) · Birmingham, UK · [Tyetron on GitHub](https://github.com/qyronsolutions)
+- Contact: [hello@tyetron.co.uk](mailto:hello@tyetron.co.uk) · Birmingham, UK · [Tyetron on GitHub](https://github.com/Tyetronsolutions)
 
 ## Enquiry form
 
@@ -24,6 +24,6 @@ The "Text us (SMS/iMessage)" and WhatsApp buttons use `CONTACT_PHONE` in `assets
 
 ## Hosting
 
-Intended target: GitHub Pages at `https://qyronsolutions.github.io/` from the public repo `qyronsolutions/qyronsolutions.github.io`.
+Intended target: GitHub Pages at `https://tyetron.co.uk/` from the public repo `Tyetronsolutions/qyronsolutions.github.io`.
 
 - Second service line: a “Raspberry Pi & network setup” section (Wi-Fi/network setup, CCTV/cameras, small Pi servers, kiosks/signage, ongoing support). Price on request, enquiry by email or the existing form. No prices, certifications or testimonials are claimed.
