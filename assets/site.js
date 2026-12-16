@@ -37,7 +37,7 @@ const PACKAGES = [
 ];
 const OVERAGE = { per_1000_chats_p: 1000, support_hour_p: 4000 };
 const PILOT = "14-day free pilot, no card needed, cancel any time. Monthly plans, 30 days' notice.";
-const VAT_NOTE = "No VAT charged: QYRON Solutions is not VAT-registered.";
+const VAT_NOTE = "No VAT charged: Tyetron Solutions is not VAT-registered.";
 
 const SEGMENTS = [
   { id: "beauty", name: "Barbershops and beauty salons" },
