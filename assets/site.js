@@ -266,6 +266,17 @@ function phoneOk(s) {
   const n = v.replace(/\D/g, "").length;
   return n >= 10 && n <= 15;
 }
+/* Campaign labels are limited to short, non-personal identifiers. */
+function campaignLabel() {
+  const query = new URLSearchParams(window.location.search);
+  return ["utm_source", "utm_medium", "utm_campaign", "ref"]
+    .map((key) => { const value = query.get(key) || ""; return /^[a-zA-Z0-9_-]{1,60}$/.test(value) ? key + "=" + value : ""; })
+    .filter(Boolean).join(" ");
+}
+function enquiryWithCampaign(message) {
+  const label = campaignLabel();
+  return label ? ("Campaign: " + label + "\n\n" + message).slice(0, 2000) : message;
+}
 function readEnquiry() {
   return {
     name: $("#e_name").value.trim(),
@@ -273,7 +284,7 @@ function readEnquiry() {
     segment: $("#e_seg").value,
     email: $("#e_email").value.trim(),
     phone: $("#e_phone").value.trim(),
-    message: $("#e_msg").value.trim(),
+    message: enquiryWithCampaign($("#e_msg").value.trim()),
   };
 }
 function enquiryError(f) {
