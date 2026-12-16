@@ -8,7 +8,7 @@ Self-contained static copy of the public business site from QYRON Autonomous 1.0
 - Three packages, prices unchanged. No VAT charged until Tyetron Solutions is VAT-registered: Starter £49/mo and £199 setup; Business £99/mo and £399 setup; Pro £199/mo and £799 setup. Note: “No VAT charged: Tyetron Solutions is not VAT-registered.” (If VAT-registered later: restore “+ VAT” on prices and “All prices exclude VAT at 20%.” in assets/site.js.)
 - A "Pilot" section: a barber-shop demonstration (our own demo shop, not a paying customer)
 - How it works, a browser-side demo of the four sample receptionists, and a consultation form
-- Contact: [qyron.solutionsai@gmail.com](mailto:qyron.solutionsai@gmail.com) · Birmingham, UK · [GitHub](https://github.com/qyronsolutions)
+- Contact: [hello@tyetron.co.uk](mailto:hello@tyetron.co.uk) · Birmingham, UK · [Tyetron on GitHub](https://github.com/qyronsolutions)
 
 ## Enquiry form
 
