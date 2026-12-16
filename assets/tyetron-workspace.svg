@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 510" role="img" aria-labelledby="title desc">
+<title id="title">Tyetron workspace illustration</title>
+<desc id="desc">An illustrative dashboard showing sample enquiries, booking requests and an owner review. Figures are examples.</desc>
+<defs>
+  <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19354b"/><stop offset=".55" stop-color="#142337"/><stop offset="1" stop-color="#101827"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67c9ed" stop-opacity=".8"/><stop offset=".48" stop-color="#35536d"/><stop offset="1" stop-color="#263b52"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#20344d"/><stop offset="1" stop-color="#142237"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12ddc2"/><stop offset="1" stop-color="#28a9ff"/></linearGradient>
+  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12ddc2" stop-opacity=".32"/><stop offset="1" stop-color="#12ddc2" stop-opacity="0"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#1da9c4" stop-opacity=".28"/><stop offset="1" stop-color="#1da9c4" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8dcbe3" stroke-opacity=".09"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="smallShadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <clipPath id="frame"><rect x="1" y="1" width="678" height="508" rx="32"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="680" height="510" fill="url(#back)"/>
+  <ellipse cx="520" cy="95" rx="270" ry="215" fill="url(#halo)"/>
+  <rect width="680" height="510" fill="url(#grid)"/>
+  <g fill="none" stroke="#5fb8d2" stroke-opacity=".2" stroke-width="1.5">
+    <path d="M0 130H36L91 75H206L281 0"/>
+    <path d="M0 150H43L98 95H215L310 0"/>
+    <path d="M680 348H642L597 393H508L400 501"/>
+    <path d="M680 366H650L605 411H516L417 510"/>
+    <path d="M0 395H32L80 443H172L239 510"/>
+  </g>
+  <g fill="#53d8dc"><circle cx="36" cy="130" r="3"/><circle cx="642" cy="348" r="3"/><circle cx="32" cy="395" r="3"/></g>
+  <rect x="65" y="78" width="550" height="359" rx="21" fill="#050b16" opacity=".65" filter="url(#shadow)"/>
+  <rect x="59" y="62" width="552" height="361" rx="20" fill="url(#screen)" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M59 112H611" stroke="#36516a"/>
+  <g transform="translate(76 76)">
+    <rect width="23" height="23" rx="6" fill="#101827"/>
+    <path d="M6 5H20L16 10H9L7 13H13V17L9 20V15H3L2 13Z" fill="#12ddc2"/>
+    <path d="M18 5H22L16 14H14V18L10 21V18L12 16V12L15 9H16Z" fill="#28a9ff"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="109" y="94" font-size="16" font-weight="700" fill="#f3f7fc">Tyetron workspace</text>
+    <rect x="520" y="77" width="71" height="24" rx="12" fill="#17443f" stroke="#247b70"/>
+    <text x="555.5" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#6cebd9">Preview</text>
+    <text x="82" y="148" font-size="24" font-weight="700" letter-spacing="-.7" fill="#f3f7fc">Enquiry overview</text>
+    <text x="82" y="169" font-size="13" fill="#a6b8cc">Example activity</text>
+    <rect x="81" y="184" width="242" height="65" rx="11" fill="#1b3048" stroke="#36526a"/>
+    <rect x="335" y="184" width="253" height="65" rx="11" fill="#1b3048" stroke="#36526a"/>
+    <text x="96" y="206" font-size="13" fill="#b8c9dc">Enquiries</text>
+    <text x="96" y="235" font-size="27" font-weight="700" fill="#65e7d2">12</text>
+    <text x="350" y="206" font-size="13" fill="#b8c9dc">Booking requests</text>
+    <text x="350" y="235" font-size="27" font-weight="700" fill="#79caff">4</text>
+    <rect x="81" y="262" width="507" height="139" rx="11" fill="#142236" stroke="#30475e"/>
+    <text x="97" y="286" font-size="14" font-weight="700" fill="#e2edf8">Enquiry activity</text>
+    <g stroke="#395169" stroke-opacity=".65"><path d="M98 307H570"/><path d="M98 329H570"/><path d="M98 351H570"/><path d="M98 373H570"/></g>
+    <path d="M98 360C124 359 134 341 156 343S188 355 208 338S244 319 266 330S296 336 317 318S350 312 371 320S406 300 430 310S463 319 484 299S520 305 541 291S558 292 570 286V373H98Z" fill="url(#area)"/>
+    <path d="M98 360C124 359 134 341 156 343S188 355 208 338S244 319 266 330S296 336 317 318S350 312 371 320S406 300 430 310S463 319 484 299S520 305 541 291S558 292 570 286" fill="none" stroke="url(#accent)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="570" cy="286" r="5" fill="#12ddc2" stroke="#142236" stroke-width="2"/>
+    <g font-size="11" fill="#a6b8cc"><text x="98" y="390">Mon</text><text x="244" y="390">Wed</text><text x="393" y="390">Fri</text><text x="548" y="390">Sun</text></g>
+  </g>
+  <rect x="347" y="418" width="280" height="65" rx="15" fill="#050b16" opacity=".65" filter="url(#smallShadow)"/>
+  <rect x="343" y="409" width="280" height="65" rx="15" fill="#1a3045" stroke="#407c8b" stroke-width="1.5"/>
+  <rect x="358" y="422" width="38" height="38" rx="11" fill="#164941"/>
+  <path d="M369 441l7 7 11-15" fill="none" stroke="#37e6cc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial,Helvetica,sans-serif"><text x="408" y="437" font-size="15" font-weight="700" fill="#f3f7fc">Owner review</text><text x="408" y="455" font-size="12" fill="#b8c9dc">Approval stays with you</text></g>
+</g>
+<rect x="1" y="1" width="678" height="508" rx="32" fill="none" stroke="#38536b" stroke-width="2"/>
+</svg>
