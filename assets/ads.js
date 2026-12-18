@@ -29,7 +29,7 @@ window.QYRON_ADS = {
 
   function send(kind) {
     var label = String(LABELS[kind] || "").trim();
-    if (!ID || !label) return;
+    if (!ID || !label || choice !== "granted") return;
     gtag("event", "conversion", { send_to: ID + "/" + label });
   }
   /* site.js calls this only after the enquiry is stored. */
@@ -52,27 +52,39 @@ window.QYRON_ADS = {
     ad_storage: "denied", ad_user_data: "denied",
     ad_personalization: "denied", analytics_storage: "denied"
   });
-  if (choice === "granted") {
+  var loaded = false;
+  function loadTag() {
+    if (loaded || choice !== "granted") return;
+    loaded = true;
     gtag("consent", "update", {
       ad_storage: "granted", ad_user_data: "granted",
       ad_personalization: "granted", analytics_storage: "granted"
     });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", ID);
   }
-
-  var s = document.createElement("script");
-  s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
-  document.head.appendChild(s);
-  gtag("js", new Date());
-  gtag("config", ID);
+  if (choice === "granted") loadTag();
 
   function save(state) {
     choice = state;
     try { localStorage.setItem(KEY, state); } catch (e) {}
-    gtag("consent", "update", {
-      ad_storage: state, ad_user_data: state,
-      ad_personalization: state, analytics_storage: state
-    });
+    if (state === "granted") {
+      if (!loaded) loadTag();
+      else gtag("consent", "update", {
+        ad_storage: state, ad_user_data: state,
+        ad_personalization: state, analytics_storage: state
+      });
+    } else if (loaded) {
+      gtag("consent", "update", {
+        ad_storage: state, ad_user_data: state,
+        ad_personalization: state, analytics_storage: state
+      });
+      location.reload();
+    }
   }
 
   var box = document.createElement("div");

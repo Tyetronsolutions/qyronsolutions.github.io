@@ -118,6 +118,12 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
 @media(max-width:480px){.landing-hero .cta .q-btn{width:100%;justify-content:center}.landing-hero .chips{gap:6px}}
 </style>
 <link rel="canonical" href="https://tyetron.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tyetron Solutions">
+<meta property="og:title" content="Tyetron Solutions | AI receptionists for UK small businesses">
+<meta property="og:description" content="Answer routine questions, capture enquiries and review booking requests. Try the free demo or book a consultation.">
+<meta property="og:url" content="https://tyetron.co.uk/">
+<meta name="twitter:card" content="summary">
 </head>
 <body class="q-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -141,7 +147,7 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
   <section class="hero landing-hero">
     <div class="hero-copy">
       <div class="hero-kicker">Smarter systems. Real results.</div>
-      <h2>Never miss another <span>enquiry</span>.</h2>
+      <h2>Capture more <span>enquiries</span>.</h2>
       <p>Give your business a private AI receptionist for common questions, booking requests and lead capture. Review enquiries in your Tyetron workspace.</p>
       <p class="hero-price">Starter from £99 setup + £49 per month.</p>
       <div class="cta"><a class="q-btn q-btn-primary" href="#demo">Try the demo</a><a class="q-btn" href="#contact">Book a free consultation</a><a class="q-btn" href="https://app.tyetron.co.uk/signup">Build your own agent</a></div>
@@ -154,6 +160,7 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
   </section>
   <h3 class="sec" id="packages">Packages</h3>
   <div class="cards" id="pk"></div>
+  <noscript><p>Starter: £49/month + £99 setup. Business: £99/month + £399 setup. Pro: £199/month + £799 setup. <a href="mailto:hello@tyetron.co.uk">Email us about a free pilot.</a></p></noscript>
   <p class="lim" id="pkNote"></p>
   <section class="developer-guide q-panel" id="developer-setup">
     <h4>Easy developer setup</h4>
@@ -178,9 +185,9 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
     </ul>
     <h4 style="margin-top:var(--q-space-3)">Why a local Pi system instead of a cloud API?</h4>
     <ul>
-      <li><b>Your data stays on your premises.</b> Camera footage and records aren't sent to a third-party cloud, which can make UK GDPR compliance simpler.</li>
-      <li><b>No per-use API fees.</b> No usage bills: you pay once for the hardware, plus optional support.</li>
-      <li><b>Keeps working when the internet drops.</b> Local cameras and automations carry on running.</li>
+      <li><b>Local data processing.</b> In an offline configuration, camera footage and records can stay on your premises. Connected services may handle some data.</li>
+      <li><b>Lower ongoing costs.</b> Local processing avoids per-use AI API charges; connected services and support may cost extra.</li>
+      <li><b>Can work offline.</b> Local cameras and automations can continue without internet; remote alerts require a connection.</li>
       <li><b>Faster responses.</b> Processing happens on site, with no round trip to a distant server.</li>
       <li><b>Low power, small size.</b> It runs quietly all day on a small device.</li>
       <li><b>You own it.</b> No vendor lock-in, and it can be customised and expanded with more cameras, sensors and ESP32 boards.</li>
@@ -247,7 +254,7 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
     <div class="q-panel step"><b>3</b>14-day free pilot on your website or link-in-bio.</div>
     <div class="q-panel step"><b>4</b>Weekly report: enquiries, top questions, leads captured.</div>
   </div>
-  <h3 class="sec" id="results">Pilot: a barber shop that never misses a call</h3>
+  <h3 class="sec" id="results">Demo pilot: a barber shop receptionist</h3>
   <div class="cards pilot">
     <div class="q-panel card">
       <h4>The problem</h4>
@@ -287,7 +294,8 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
       <div class="log" id="log" aria-live="polite"></div>
       <form class="row" id="chatForm"><input class="q-input" id="chatIn" maxlength="1000" placeholder="Ask the receptionist something…" aria-label="Message"><button class="q-btn q-btn-primary" type="submit">Send</button></form>
     </div>
-    <form class="q-panel form" id="contact">
+    <noscript><style>#contact input,#contact select,#contact textarea,#contact button,#chatForm{display:none}</style><p>JavaScript is required for the demo and enquiry form. Please <a href="mailto:hello@tyetron.co.uk">email us</a> or <a href="tel:+447895126922">call us</a>.</p></noscript>
+    <form class="q-panel form" id="contact" method="post">
       <div class="q-title" style="font-size:var(--q-fs-lg)">Book a free consultation</div>
       <p>Call us on <a href="tel:+447895126922">07895 126922</a></p>
       <label for="e_name">Your name *</label><input class="q-input" id="e_name" required maxlength="120" autocomplete="name">
@@ -305,10 +313,10 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
           <dt>Contact</dt><dd id="privacyContact"><a href="mailto:hello@tyetron.co.uk">hello@tyetron.co.uk</a></dd>
           <dt>What</dt><dd>Name, business name, business type, phone or email, your message, and any campaign or referral code in the link you used.</dd>
           <dt>Why</dt><dd>To reply to your enquiry and send you a quote. Lawful basis: your consent (UK GDPR Art. 6(1)(a)) and steps prior to a contract (Art. 6(1)(b)).</dd>
-          <dt>Where</dt><dd>Used only to reply to you. It is not sold or shared, and no third-party cloud AI is used to process the enquiry. The form sends your details to the Tyetron platform, where they are stored so we can reply. If the site cannot reach the platform, your email app opens a pre-filled message instead.</dd>
+          <dt>Where</dt><dd>The form sends your details to the hosted Tyetron platform so we can reply. If the site cannot reach the platform, your email app opens a pre-filled message instead. For details about hosting and service providers, see our <a href="https://app.tyetron.co.uk/privacy">full privacy notice</a>.</dd>
           <dt>Retention</dt><dd>Enquiries are kept only as long as needed to reply, or sooner on request.</dd>
           <dt>Rights</dt><dd>You can ask to access, correct or delete your data, or withdraw consent, at any time. You can also complain to the ICO (ico.org.uk).</dd>
-          <dt>Traffic measurement</dt><dd>Optional traffic measurement counts page views and campaign labels when you allow it. Change your choice using Traffic privacy settings in the footer.</dd><dt>Google Ads cookies</dt><dd>This site uses Google Ads cookies to see which ad brought you here. They load only if you accept them in the cookie banner. If you decline, no Google Ads cookie is set. Change your choice at any time with the "Cookie settings" link in the footer.</dd>
+          <dt>Traffic measurement</dt><dd>Optional traffic measurement counts page views and campaign labels when you allow it. Change your choice using Traffic privacy settings in the footer.</dd><dt>Google Ads cookies</dt><dd>Google Ads measurement is disabled unless configured. If enabled, the Google tag loads only after you opt in. Change your choice using Cookie settings in the footer.</dd>
         </dl>
       </details>
       <div class="row" style="margin-top:var(--q-space-3)"><button class="q-btn q-btn-primary" id="e_send" type="submit">Send enquiry</button></div>
@@ -326,13 +334,15 @@ main .landing-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
     </div>
   </section>
   <footer>
-    <p>Tyetron Solutions · Birmingham, UK · Conversations with a customer’s receptionist are processed on Tyetron Solutions hardware, not a third-party cloud AI.</p>
+    <p>Tyetron Solutions · Birmingham, UK · Local and hosted AI setups, with human approval before an agent goes live.</p>
     <p>
       <a href="mailto:hello@tyetron.co.uk">hello@tyetron.co.uk</a>
       · <a href="tel:+447895126922">07895 126922</a>
       · <a href="ai-receptionist-birmingham.html">AI receptionist in Birmingham</a>
       · <a href="https://discord.gg/Ebbwq3B4z" target="_blank" rel="noopener">Game night on Discord</a>
       · <a href="https://github.com/Tyetronsolutions">Tyetron on GitHub</a>
+      · <a href="https://app.tyetron.co.uk/privacy">Privacy</a>
+      · <a href="https://app.tyetron.co.uk/terms">Terms</a>
       · <a href="https://app.tyetron.co.uk/login?next=/owner">Owner admin</a>
       <!-- TO SET: live social profile URLs (X, Instagram, Facebook, LinkedIn, YouTube). Recommended handle in the brand kit is @Tyetronsolutions; not linked here until confirmed. -->
     </p>

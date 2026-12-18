@@ -166,13 +166,13 @@ function send(t) {
 }
 
 function renderPackages() {
-  $("#pk").innerHTML = PACKAGES.map((p) => `<div class="q-panel card ${p.id === "business" ? "pop" : ""}"><h4>${esc(p.name)}</h4>${p.id === "business" ? '<span class="q-chip">Most popular</span>' : ""}
+  $("#pk").innerHTML = PACKAGES.map((p) => `<div class="q-panel card ${p.id === "business" ? "pop" : ""}"><h4>${esc(p.name)}</h4>${p.id === "business" ? '<span class="q-chip">Recommended</span>' : ""}
     <div class="price">${gbp(p.monthly_p)}/mo<small>${gbp(p.setup_p)} setup</small></div><div>${esc(p.summary)}</div>
     <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
     <div class="lim">Includes ${p.limits.chats_per_month.toLocaleString("en-GB")} chats and ${p.limits.ai_answers_per_month.toLocaleString("en-GB")} AI-written answers a month, ${p.limits.support_hours_per_month}h support (reply within ${esc(p.limits.support_response)}).</div>
     <a class="q-btn ${p.id === "business" ? "q-btn-primary" : ""}" href="#contact" data-plan="${p.id}">Start a free pilot</a></div>`).join("");
   $("#pkNote").textContent = `${PILOT} Extra chats ${gbp(OVERAGE.per_1000_chats_p)} per 1,000; extra support ${gbp(OVERAGE.support_hour_p)}/hour. ${VAT_NOTE}`;
-  document.querySelectorAll("[data-plan]").forEach((a) => { a.onclick = () => { $("#e_msg").value = `Interested in the ${a.dataset.plan} package.`; }; });
+  document.querySelectorAll("[data-plan]").forEach((a) => { a.onclick = () => { const msg = $("#e_msg"); const plan = `Interested in the ${a.dataset.plan} package.`; const rest = msg.value.replace(/^Interested in the (?:starter|business|pro) package\.\s*/i, ""); msg.value = (plan + (rest ? "\n\n" + rest : "")).slice(0, 2000); }; });
 }
 
 function enquiryBody(f) {
@@ -192,7 +192,7 @@ function enquiryBody(f) {
 
 /* ---- Pi mode: only when this page is served by the QYRON Pi (same-origin business API) ---- */
 let PI = null;
-const ON_STATIC_HOST = ["tyetron.co.uk", "www.tyetron.co.uk"].includes(location.hostname) || /\.github\.io$/i.test(location.hostname) || !/^https?:$/.test(location.protocol);
+const ON_STATIC_HOST = ["tyetron.co.uk", "www.tyetron.co.uk", "tyetron.com", "www.tyetron.com"].includes(location.hostname) || /\.github\.io$/i.test(location.hostname) || !/^https?:$/.test(location.protocol);
 async function piGet(path) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 4000);
@@ -243,10 +243,12 @@ async function submitToPi(payload) {
   const st = $("#enqStatus");
   let status = 0, body = {};
   try {
-    const r = await fetch(BUSINESS_API + "/enquiry", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(piPayload(payload)) });
+    const ctl = new AbortController();
+    const timeout = setTimeout(() => ctl.abort(), FORM_TIMEOUT_MS);
+    const r = await fetch(BUSINESS_API + "/enquiry", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(piPayload(payload)), signal: ctl.signal }).finally(() => clearTimeout(timeout));
     status = r.status; body = await r.json().catch(() => ({}));
   } catch (e) { status = 0; }
-  if (status === 201) { st.textContent = "Thanks! We will get back to you as soon as we can."; st.className = "status ok"; $("#contact").reset(); return true; }
+  if (status === 201) { st.textContent = "Thanks! We will get back to you as soon as we can."; st.className = "status ok"; $("#contact").reset(); if (window.qyronLead) window.qyronLead("form"); return true; }
   if (status === 0 || status >= 500) return false; /* Pi unreachable: caller tries the platform, then email */
   st.textContent = status === 429 ? "Too many enquiries from this connection: please try again later."
     : (body.fields ? Object.keys(body.fields).map((k) => k + ": " + body.fields[k]).join("; ") : body.error || "Could not send");
@@ -326,7 +328,7 @@ function setSending(on) {
   btn.textContent = on ? "Sending…" : "Send enquiry";
 }
 function openMailDraft(fields) {
-  const href = "mailto:" + encodeURIComponent(ENQUIRY_EMAIL)
+  const href = "mailto:" + ENQUIRY_EMAIL
     + "?subject=" + encodeURIComponent("Tyetron enquiry from " + fields.name)
     + "&body=" + encodeURIComponent(enquiryBody(fields));
   const a = document.createElement("a");
@@ -347,9 +349,9 @@ async function postPlatform(body) {
       body: JSON.stringify(body),
       signal: ctl.signal,
     });
-    return r.ok;
+    return {ok: r.status === 201, status: r.status};
   } catch (e) {
-    return false;
+    return {ok: false, status: 0};
   } finally {
     clearTimeout(t);
   }
@@ -378,7 +380,8 @@ async function submitEnquiry() {
   let ok = false;
   let handled = false;
   try {
-    if (PI && (await submitToPi(payload))) { handled = true; if (window.qyronLead) window.qyronLead("form"); return; }
+    if (PI) setSending(true);
+    if (PI && (await submitToPi(payload))) { handled = true; return; }
     if (!FORM_ENDPOINT) {
       openMailDraft(fields);
       setEnquiryStatus("Your email app should open with a pre-filled message to " + ENQUIRY_EMAIL + ". If it does not, write to that address and include the same details.", "ok");
@@ -387,7 +390,15 @@ async function submitEnquiry() {
     }
     setSending(true);
     setEnquiryStatus("Sending your enquiry. This can take about 30 seconds while the server wakes up. Please keep this page open.");
-    ok = await postPlatform(platformBody(fields));
+    const outcome = await postPlatform(platformBody(fields));
+    ok = outcome.ok;
+    if (outcome.status === 429) {
+      setEnquiryStatus("Too many enquiries. Please wait before trying again.", "bad");
+      handled = true;
+    } else if ([400, 413, 415, 422].includes(outcome.status)) {
+      setEnquiryStatus("Your enquiry was not accepted. Please check your details and try again.", "bad");
+      handled = true;
+    }
   } finally {
     enquirySending = false;
     setSending(false);
